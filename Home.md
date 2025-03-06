@@ -29,7 +29,7 @@ Follow these steps to integrate this library in your **.NET** application:
 1. Download the latest SDK release  
 2. Obtain an API Key, Secret key, and Private key from your SAP Customer Data Cloud console.  
 3. Include the Gigya SDK namespace in your C# source. Add the following line of code at the beginning of the source files that use the SDK:  
-``` dotnet
+``` csharp
 using Gigya.Socialize.SDK;
 ```  
 4. werewr
