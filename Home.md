@@ -52,7 +52,7 @@ To learn more about the login process, see [Social Login](https://help.sap.com/d
 
 ## Sending a Request  
 
-After you have logged in the user, you may use the [GSRequest](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) (**<- UPDATE LINK AFTER MOVING REFERENCES**) class to access the user profile and perform various activities. This is implemented using GSRequest's [Send](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) (**<- UPDATE LINK AFTER MOVING REFERENCES**) method. The following code sends a request to retrieve the current user's stored data:  
+After you have logged in the user, you may use the [GSRequest](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ class to access the user profile and perform various activities. This is implemented using GSRequest's [Send](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ method. The following code sends a request to retrieve the current user's stored data:  
 
 ``` csharp  
 using System;
@@ -91,7 +91,47 @@ class Program {
 
 ## Step 1: Defining the request  
 
-Create a [GSRequest](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE LINK AFTER MOVING REFERENCES}$$ instance:  
+Create a [GSRequest](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ instance:  
 
-$${\color{blue}test}$$
+``` csharp  
+string method = "accounts.getAccountInfo";  
+GSRequest request = new GSRequest(apiKey, secretKey, method, null, true, userKey);  
+```  
+
+The parameters of the [GSRequest](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ constructor are:  
+
+1. apiKey  
+2. secretKey (which is the application secret)  
+3. method  (the api method you are calling)
+4. the parameters of the request (we will add these in a following step using SetParam)
+5. useHTTPS (whether the request should use HTTPS to make requests. This is true by default and SAP Customer Data Cloud has deprecated support for not using HTTPS, so this should always be **true**).  
+6. userKey (The application key that corresponds to the secretKey provided).  
+
+## Step 2: Adding parameters  
+
+After creating the [GSRequest](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ object, use the setParam method to add parameters to the request:  
+
+``` csharp  
+request.SetParam("param1", "value1");  
+request.SetParam("param2", "value2");  
+request.SetParam("param3", "value3");  
+...  
+```  
+
+When a parameter is a complex object, use the [GSObject](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146683370b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ class. See example in the Appendix below.  
+
+#### Note:  
+> In the [REST API reference](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/41735f5270b21014bbc5a10ce4041860.html) you can find a list of all available Gigya API methods and the list of parameters for each method.  
+
+## Step 3: Sending the request  
+
+Execute GSRequest's [Send](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ method:  
+
+``` csharp  
+GSResponse response = request.Send();  
+```  
+
+
+
+
 
