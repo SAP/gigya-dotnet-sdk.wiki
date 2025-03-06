@@ -52,7 +52,7 @@ To learn more about the login process, see [Social Login](https://help.sap.com/d
 
 ## Sending a Request  
 
-After you have logged in the user, you may use the [GSRequest](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) (**<- UPDATE LINK AFTER MOVING REFERENCES**) class to access the user profile and perform various activities. This is implemented using GSRequest's [Send](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) (**<- UPDATE LINK AFTER MOVING REFERENCES**) method. The following code sends a request to set the current user's status to "I feel great":  
+After you have logged in the user, you may use the [GSRequest](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) (**<- UPDATE LINK AFTER MOVING REFERENCES**) class to access the user profile and perform various activities. This is implemented using GSRequest's [Send](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) (**<- UPDATE LINK AFTER MOVING REFERENCES**) method. The following code sends a request to retrieve the current user's stored data:  
 
 ``` csharp  
 using System;
@@ -89,5 +89,9 @@ class Program {
 }
 ```  
 
-kjhkj
+## Step 1: Defining the request  
+
+Create a [GSRequest](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) (**<- UPDATE LINK AFTER MOVING REFERENCES**) instance:  
+
+kjh
 
