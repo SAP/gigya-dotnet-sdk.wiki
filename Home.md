@@ -40,7 +40,7 @@ using Gigya.Socialize.SDK;
 
 Making API calls requires an API Key and an Application key and a Secret Key or Private key, which can be obtained from the SAP Customer Data Cloud console under the Administration section. The Secret Key or Private key must be kept secret and never transmitted to an untrusted client or over insecure networks or in a client-side implementation. The API Key, Application key (userKey), and Secret Key are required parameters in each request (further ahead in this document you will find guidance for sending requests).  
 
-Alternatively and recommended best practice is to sign requests using a [bearer token using your Private key](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4eb8307555d24988a5a3c542b65ccf77.html), and not passing a secret.  
+Alternatively and recommended best practice is to sign requests using a [bearer token with your Private key](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4eb8307555d24988a5a3c542b65ccf77.html), and not passing a secret.  
 
 ## Logging the User In  
 
