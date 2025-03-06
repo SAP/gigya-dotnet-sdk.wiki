@@ -14,4 +14,5 @@ This document is a practical step-by-step guide for programmers who wish to inte
 
 ## Note
 > The Gigya SDK requires .NET framework 3.5 or higher.
+
 > .NET Core is not supported.
