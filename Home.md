@@ -89,7 +89,7 @@ class Program {
 }
 ```  
 
-## Step 1: Defining the request  
+### Step 1: Defining the request  
 
 Create a [GSRequest](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ instance:  
 
@@ -107,7 +107,7 @@ The parameters of the [GSRequest](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CL
 5. useHTTPS (whether the request should use HTTPS to make requests. This is true by default and SAP Customer Data Cloud has deprecated support for not using HTTPS, so this should always be **true**).  
 6. userKey (The application key that corresponds to the secretKey provided).  
 
-## Step 2: Adding parameters  
+### Step 2: Adding parameters  
 
 After creating the [GSRequest](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ object, use the setParam method to add parameters to the request:  
 
@@ -123,7 +123,7 @@ When a parameter is a complex object, use the [GSObject](https://help.sap.com/do
 #### Note:  
 > In the [REST API reference](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/41735f5270b21014bbc5a10ce4041860.html) you can find a list of all available Gigya API methods and the list of parameters for each method.  
 
-## Step 3: Sending the request  
+### Step 3: Sending the request  
 
 Execute GSRequest's [Send](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ method:  
 
