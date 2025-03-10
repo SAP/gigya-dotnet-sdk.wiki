@@ -1,6 +1,26 @@
 ## Description  
 
-test
+sed for passing parameters, for example when issuing requests or receiving response data. The object holds [key, value] pairs. The key represents a parameter name (type String) and the value may be one of the following types:  
+
+- string  
+- Boolean  
+- int  
+- long  
+- double  
+- GSObject  
+- [GSArray](https://github.com/SAP/gigya-dotnet-sdk/wiki/%E2%80%90-Class-GSArray)  
+
+
+
+## Constructors  
+
+| Constructor | Description |  
+|:-----|:-----|  
+| GSObject() | The default constructor. |  
+| GSObject(string json) | Construct a GSObject from a JSON string. Throws an Exception if unable to parse the JSON string. |  
+
+
+
 
 ## Methods  
 
