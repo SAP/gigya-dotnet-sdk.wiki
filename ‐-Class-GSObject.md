@@ -9,20 +9,20 @@ test
 | void  | Clear()  | Removes all of the entries from this object. The object will be empty after this call returns. |  
 | GSObject  | Clone()  | Creates and returns a deep copy of this object. |  
 | bool  | ContainsKey(string key)  | Returns true if this object contains mapping for the specified key. |  
-| int  | GetInt(string key)  | Methods for retrieving value by key.\n\nFor the methods without defaultValue, the method throws GSKeyNotFoundException, if the key is not found. |  
-| int  | GetInt(string key,\n\nint defaultValue)  |            |  
+| int  | GetInt(string key)  | Methods for retrieving value by key.For the methods without defaultValue, the method throws GSKeyNotFoundException, if the key is not found. |  
+| int  | GetInt(string key,int defaultValue)  |            |  
 | long  | GetLong(string key)  |            |  
-| long  | GetLong(string key,\n\nlong defaultValue)  |            |  
+| long  | GetLong(string key,long defaultValue)  |            |  
 | double  | GetDouble(string key)  |            |  
-| double  | GetDouble(string key,\n\ndouble defaultValue)  |            |  
+| double  | GetDouble(string key,double defaultValue)  |            |  
 | bool  | GetBool(string key)  |            |  
-| bool  | GetBool(string key,\n\nbool defaultValue)  |            |  
+| bool  | GetBool(string key,bool defaultValue)  |            |  
 | string  | GetString(string key)  |            |  
-| string  | GetString(string key,\n\nstring defaultValue)  |            |  
+| string  | GetString(string key,string defaultValue)  |            |  
 | GSObject  | GetObject(string key)  |            |  
-| GSObject  | GetObject(string key,\n\nGSObject defaultValue)  |            |  
+| GSObject  | GetObject(string key,GSObject defaultValue)  |            |  
 | GSArray  | GetArray(string key)  |            |  
-| GSArray  | GetArray(string key,\n\nGSArray defaultValue)  |            |  
+| GSArray  | GetArray(string key,GSArray defaultValue)  |            |  
 | SortedDictionary.KeyCollection  | GetKeys()  | Returns a strings array of all the keys in this object. |  
 | void  | ParseQuerystring(string qs)  | Parses parameters from a query string into this object. |  
 | void  | ParseURL(string url)  | Parses parameters from a URL string into this object. |  
@@ -31,11 +31,13 @@ test
 | GSObject  | Put(string key, long value)  |            |  
 | GSObject  | Put(string key, bool value)  |            |  
 | GSObject  | Put(string key, double value)  |            |  
-| GSObject  | Put(string key,\n\nGSObject value)  |            |  
-| GSObject  | Put(string key,\n\nGSArray value)  |            |  
+| GSObject  | Put(string key,GSObject value)  |            |  
+| GSObject  | Put(string key,GSArray value)  |            |  
 | void  | Remove(string key)  | Removes the key (and its corresponding value) from this object. This method does nothing if the key is not in this object. |  
 | string  | ToJsonString()  | Returns this object's content as a JSON string. |  
 | string  | ToString()  | Returns this object's content as a JSON string. |  
+
+
 
 
 
