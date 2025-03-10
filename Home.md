@@ -258,7 +258,7 @@ GSRequest request = new GSRequest(apiKey, secretKey, method, dictionaryParams, f
 GSResponse response = request.Send();  
 ```  
 
-### Making Request Using Bearer Token  
+### Making Requests Using Bearer Token  
 
 _Coming Soon!_
 
