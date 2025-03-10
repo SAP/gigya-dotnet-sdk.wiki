@@ -118,7 +118,7 @@ request.SetParam("param3", "value3");
 ...  
 ```  
 
-When a parameter is a complex object, use the [GSObject](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146683370b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ class. See example in the Appendix below.  
+When a parameter is a complex object, use the [GSObject](https://github.com/SAP/gigya-dotnet-sdk/wiki/%E2%80%90-Class-GSObject) class. See example in the Appendix below.  
 
 #### Note:  
 > In the [REST API reference](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/41735f5270b21014bbc5a10ce4041860.html) you can find a list of all available Gigya API methods and the list of parameters for each method.  
