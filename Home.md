@@ -185,7 +185,7 @@ else {
 
 ## Incorporating Security Measures  
 
-### Incorporating Security Measures  
+### Validating Signatures  
 
 #### Note  
 > Signature validation is only necessary and supported when validating the signature of a response that was received on the client side and then passed to the server. Server-to-server calls **do not** contain the **UIDSignature** or **signatureTimestamp** properties in the response.  
