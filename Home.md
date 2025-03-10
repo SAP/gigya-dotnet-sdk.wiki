@@ -142,6 +142,125 @@ The method returns a [GSResponse](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CL
 >  
 > See the [GSRequest](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ documentation for more information.  
 
+### Step 4: Handling the Response  
+
+Use the [GSResponse](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146db6570b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ object to check the status of the response, and to receive response data:  
+
+``` csharp  
+if (response.GetErrorCode() == 0)
+	{
+		// Everything's okay
+		GSObject resObj = response.GetData();
+		  // Do something with the data
+	}
+else
+	{
+		Console.WriteLine("Uh-oh, we got the following error:{0}", response.GetLog());
+	}  
+```  
+
+The **GSResponse** object includes data fields. For each request method, the response data fields are different. Refer to [REST API reference](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/41735f5270b21014bbc5a10ce4041860.html) for the list of response data fields per method.  
+
+For example - handling a [socialize.getUserInfo](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/417637a470b21014bbc5a10ce4041860.html) response:  
+
+The response of 'socialize.getUserInfo' includes a 'user' object.  
+
+``` csharp  
+// Sending 'socialize.getUserInfo' request
+GSRequest request = new GSRequest(apiKey, secretKey, "socialize.getUserInfo", false);
+request.SetParam("uid", "PUT-UID-HERE");  // set the "uid" parameter to user's ID
+GSResponse response = request.Send();
+ 
+// Handle 'getUserInfo' response
+if (response.GetErrorCode() == 0) { 
+    // SUCCESS! response status = OK
+    string nickname = response.GetString("nickname", "");
+    int age = response.GetInt("age", 0);
+    Console.WriteLine("User name: {0}; The user's age: {1}", nickname, age);
+}
+else {
+    Console.WriteLine("Got error on getUserInfo: {0}", response.GetLog());
+}  
+```  
+
+## Incorporating Security Measures  
+
+### Incorporating Security Measures  
+
+#### Note  
+> Signature validation is only necessary and supported when validating the signature of a response that was received on the client side and then passed to the server. Server-to-server calls **do not** contain the **UIDSignature** or **signatureTimestamp** properties in the response.  
+
+The Gigya service supports a mechanism to verify the authenticity of the Gigya processes, to prevent fraud. When Gigya sends you information about a user, your server needs to know that it is actually coming from Gigya. For that cause, Gigya attaches a cryptographic signature to the responses that include user information. We highly recommend validating the signature. The [SigUtils](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/414714b870b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ class is a utility class for generating and validating signatures.  
+
+For example, Gigya signs the [socialize.getUserInfo](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/417637a470b21014bbc5a10ce4041860.html) method response. The following code validates the signature received with the 'socialize.getUserInfo' method response:  
+
+``` csharp  
+// Handle 'getUserInfo' response
+if (response.GetErrorCode() == 0) {
+    // SUCCESS! response status = OK
+    // Validate the signature
+    bool valid = SigUtils.ValidateUserSignature(response.GetString("UID", ""), response.GetString("signatureTimestamp", ""), secretKey, response.GetString("UIDSignature", ""));
+ 
+    if (valid) {
+        Console.WriteLine("signature is valid");
+    }
+    else {
+        Console.WriteLine("Fraud!!!");
+    }
+}  
+```  
+
+The parameters of the ValidateUserSignature $${\color{red}<- ADD-LINK-AFTER-MOVING-REFERENCES}$$ method are:  
+
+1. UID - the user's unique ID  
+2. signatureTimestamp - The GMT time of the response in UNIX time format (i.e. the number of seconds since Jan. 1st 1970). The method validates that the timestamp is within five minutes of the current time on your server.  
+3. secretKey - The key to verification is your partner's "Secret Key". Your secret key (provided in BASE64 encoding) is located at the bottom of the [Dashboard](https://help.sap.com/docs/link-disclaimer?site=https%3A%2F%2Fconsole.gigya.com)Information published on non-SAP site section on Gigya's website (Read more above).  
+4. UIDSignature - the cryptographic signature.  
+
+All the parameters, with the exception of the secretKey, should be taken from the 'User' object received with the 'getUserInfo' method response.  
+
+The method returns a Boolean value, signifying if the signature is valid or not.  
+
+### Sending Requests over HTTPS  
+
+SAP Customer Data Cloud servers will only accept requests made over HTTPS as of August 31, 2025.  
+
+To ensure your code is using HTTPS, do the following:  
+
+When creating a [GSRequest](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ object, set the useHTTPS Boolean parameter to be true.  
+
+``` csharp  
+boolean useHTTPS = true; // send the request over HTTPS
+GSRequest request = new GSRequest(apiKey, secretKey, method, null, useHTTPS, userKey);  
+```  
+
+### Incorporating A User Or Application Key  
+
+> You should never use the Partner secret in a production environment. You should always use an application's key and secret or a bearer token to interact with the Gigya service. Using an application key instead of the partner secret allows quick rotation and canceling of the current associated key/secret pair if there is ever a security incident.   
+>  Note that whether the key is a user key or an application key, the parameter name is userKey
+
+To create an application using a [User Key or Application Key](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/416ffb2e70b21014bbc5a10ce4041860.html), simply pass an object using one of the alternate [GSRequest Constructors](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ instead of setting the params individually with SetParam.  
+
+``` csharp  
+string apiKey = "your-API-key";
+string userKey = "your-user/app-key";
+string secretKey = "your-user/app-secret";
+ 
+// Get the user's Gigya account info
+string method = "accounts.getAccountInfo";
+ 
+// alternate params object
+GSObject dictionaryParams = new GSObject();
+dictionaryParams.Put("uid", "enter-UID-here");
+ 
+GSRequest request = new GSRequest(apiKey, secretKey, method, dictionaryParams, false, userKey);
+ 
+GSResponse response = request.Send();  
+```  
+
+
+
+
 
 
 
