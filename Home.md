@@ -234,7 +234,7 @@ boolean useHTTPS = true; // send the request over HTTPS
 GSRequest request = new GSRequest(apiKey, secretKey, method, null, useHTTPS, userKey);  
 ```  
 
-### Incorporating A User Or Application Key  
+### Incorporating An Application Key  
 
 > You should never use the Partner secret in a production environment. You should always use an application's key and secret or a bearer token to interact with the Gigya service. Using an application key instead of the partner secret allows quick rotation and canceling of the current associated key/secret pair if there is ever a security incident.   
 >  Note that whether the key is a user key or an application key, the parameter name is userKey
@@ -243,8 +243,8 @@ To create an application using a [User Key or Application Key](https://help.sap.
 
 ``` csharp  
 string apiKey = "your-API-key";
-string userKey = "your-user/app-key";
-string secretKey = "your-user/app-secret";
+string userKey = "your-app-key";
+string secretKey = "your-app-secret";
  
 // Get the user's Gigya account info
 string method = "accounts.getAccountInfo";
