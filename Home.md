@@ -260,7 +260,7 @@ GSResponse response = request.Send();
 
 ### Making Request Using Bearer Token  
 
-__Coming Soon!__
+_Coming Soon!_
 
 
 
