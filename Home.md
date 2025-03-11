@@ -131,7 +131,7 @@ Execute GSRequest's [Send](https://github.com/SAP/gigya-dotnet-sdk/wiki/%E2%80%9
 GSResponse response = request.Send();  
 ```  
 
-The method returns a [GSResponse](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146db6570b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ object, which is handled in the next step.  
+The method returns a [GSResponse](https://github.com/SAP/gigya-dotnet-sdk/wiki/%E2%80%90-Class-GSResponse) object, which is handled in the next step.  
 
 #### Note  
 >By default, requests to Gigya APIs are sent using the "us1.gigya.com" domain. If your site has been set up to use another of Gigya's data centers, you must to specify that the request should be sent to that specific data center by adding the following line of code before calling the Send method:  
@@ -144,7 +144,7 @@ The method returns a [GSResponse](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CL
 
 ### Step 4: Handling the Response  
 
-Use the [GSResponse](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146db6570b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ object to check the status of the response, and to receive response data:  
+Use the [GSResponse](https://github.com/SAP/gigya-dotnet-sdk/wiki/%E2%80%90-Class-GSResponse) object to check the status of the response, and to receive response data:  
 
 ``` csharp  
 if (response.GetErrorCode() == 0)
