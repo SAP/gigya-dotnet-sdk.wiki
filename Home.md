@@ -210,7 +210,7 @@ if (response.GetErrorCode() == 0) {
 }  
 ```  
 
-The parameters of the ValidateUserSignature $${\color{red}<- ADD-LINK-AFTER-MOVING-REFERENCES}$$ method are:  
+The parameters of the [ValidateUserSignature](https://github.com/SAP/gigya-dotnet-sdk/wiki/%E2%80%90-Class-SigUtils) method are:  
 
 1. UID - the user's unique ID  
 2. signatureTimestamp - The GMT time of the response in UNIX time format (i.e. the number of seconds since Jan. 1st 1970). The method validates that the timestamp is within five minutes of the current time on your server.  
