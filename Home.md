@@ -52,7 +52,7 @@ To learn more about the login process, see [Social Login](https://help.sap.com/d
 
 ## Sending a Request  
 
-After you have logged in the user, you may use the [GSRequest](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ class to access the user profile and perform various activities. This is implemented using GSRequest's [Send](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ method. The following code sends a request to retrieve the current user's stored data:  
+After you have logged in the user, you may use the [GSRequest](https://github.com/SAP/gigya-dotnet-sdk/wiki/%E2%80%90-Class-GSRequest) class to access the user profile and perform various activities. This is implemented using GSRequest's [Send](https://github.com/SAP/gigya-dotnet-sdk/wiki/%E2%80%90-Class-GSRequest) method. The following code sends a request to retrieve the current user's stored data:  
 
 ``` csharp  
 using System;
@@ -91,14 +91,14 @@ class Program {
 
 ### Step 1: Defining the request  
 
-Create a [GSRequest](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ instance:  
+Create a [GSRequest](https://github.com/SAP/gigya-dotnet-sdk/wiki/%E2%80%90-Class-GSRequest) instance:  
 
 ``` csharp  
 string method = "accounts.getAccountInfo";  
 GSRequest request = new GSRequest(apiKey, secretKey, method, null, true, userKey);  
 ```  
 
-The parameters of the [GSRequest](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ constructor are:  
+The parameters of the [GSRequest](https://github.com/SAP/gigya-dotnet-sdk/wiki/%E2%80%90-Class-GSRequest) constructor are:  
 
 1. apiKey  
 2. secretKey (which is the application secret)  
@@ -109,7 +109,7 @@ The parameters of the [GSRequest](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CL
 
 ### Step 2: Adding parameters  
 
-After creating the [GSRequest](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ object, use the setParam method to add parameters to the request:  
+After creating the [GSRequest](https://github.com/SAP/gigya-dotnet-sdk/wiki/%E2%80%90-Class-GSRequest) object, use the setParam method to add parameters to the request:  
 
 ``` csharp  
 request.SetParam("param1", "value1");  
@@ -125,7 +125,7 @@ When a parameter is a complex object, use the [GSObject](https://github.com/SAP/
 
 ### Step 3: Sending the request  
 
-Execute GSRequest's [Send](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ method:  
+Execute GSRequest's [Send](https://github.com/SAP/gigya-dotnet-sdk/wiki/%E2%80%90-Class-GSRequest) method:  
 
 ``` csharp  
 GSResponse response = request.Send();  
@@ -140,7 +140,7 @@ The method returns a [GSResponse](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CL
 >  
 > If you are not sure of your site's data center, see [Finding Your Data Center](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/41573b6370b21014bbc5a10ce4041860.html).  
 >  
-> See the [GSRequest](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ documentation for more information.  
+> See the [GSRequest](https://github.com/SAP/gigya-dotnet-sdk/wiki/%E2%80%90-Class-GSRequest) documentation for more information.  
 
 ### Step 4: Handling the Response  
 
@@ -227,7 +227,7 @@ SAP Customer Data Cloud servers will only accept requests made over HTTPS as of 
 
 To ensure your code is using HTTPS, do the following:  
 
-When creating a [GSRequest](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ object, set the useHTTPS Boolean parameter to be true.  
+When creating a [GSRequest](https://github.com/SAP/gigya-dotnet-sdk/wiki/%E2%80%90-Class-GSRequest) object, set the useHTTPS Boolean parameter to be true.  
 
 ``` csharp  
 boolean useHTTPS = true; // send the request over HTTPS
@@ -239,7 +239,7 @@ GSRequest request = new GSRequest(apiKey, secretKey, method, null, useHTTPS, use
 > You should never use the Partner secret in a production environment. You should always use an application's key and secret or a bearer token to interact with the Gigya service. Using an application key instead of the partner secret allows quick rotation and canceling of the current associated key/secret pair if there is ever a security incident.   
 >  Note that whether the key is a user key or an application key, the parameter name is userKey
 
-To create an application using a [User Key or Application Key](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/416ffb2e70b21014bbc5a10ce4041860.html), simply pass an object using one of the alternate [GSRequest Constructors](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4146a1b770b21014bbc5a10ce4041860.html) $${\color{red}<- UPDATE-LINK-AFTER-MOVING-REFERENCES}$$ instead of setting the params individually with SetParam.  
+To create an application using a [User Key or Application Key](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/416ffb2e70b21014bbc5a10ce4041860.html), simply pass an object using one of the alternate [GSRequest Constructors](https://github.com/SAP/gigya-dotnet-sdk/wiki/%E2%80%90-Class-GSRequest) instead of setting the params individually with SetParam.  
 
 ``` csharp  
 string apiKey = "your-API-key";
